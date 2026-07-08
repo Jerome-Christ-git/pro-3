@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MrPortFoLio — AI Resume to Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#7c3aed;--s:#06b6d4;--a:#f59e0b;
+  --bg:#080612;--bg2:#0f0b1e;--card:#14102a;
+  --border:rgba(255,255,255,.07);
+  --text:#e2e8f0;--muted:rgba(255,255,255,.4);
+  --radius:18px;--shadow:0 20px 60px rgba(0,0,0,.6);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ─ ANIMATED BG ─ */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:drift 12s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,#7c3aed,transparent);top:-200px;left:-200px;animation-delay:0s}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,#06b6d4,transparent);bottom:-150px;right:-150px;animation-delay:-4s}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,#f59e0b,transparent);top:40%;left:40%;animation-delay:-8s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.05)}66%{transform:translate(-30px,40px) scale(.95)}}
+
+/* ─ LAYOUT ─ */
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 20px 80px}
+
+/* ─ HEADER ─ */
+.hero{text-align:center;padding:60px 0 48px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);border-radius:50px;font-size:.78rem;font-weight:600;color:#a78bfa;letter-spacing:.5px;margin-bottom:28px}
+.badge-dot{width:7px;height:7px;background:#a78bfa;border-radius:50%;animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.grad{background:linear-gradient(135deg,#a78bfa 0%,#38bdf8 50%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* ─ STEPS ─ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-3px);border-color:rgba(124,58,237,.4)}
+.step-icon{font-size:1.8rem;margin-bottom:10px}
+.step-n{font-size:.7rem;color:var(--p);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.step-lbl{font-size:.85rem;font-weight:600;color:var(--text)}
+
+/* ─ MAIN CARD ─ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);margin-bottom:24px}
+.card-title{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:700;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.card-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+/* ─ API KEY INPUT ─ */
+.api-info{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.2);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.api-info-icon{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+.api-info-text{font-size:.83rem;color:rgba(255,255,255,.65);line-height:1.6}
+.api-info-text a{color:#38bdf8;text-decoration:none;font-weight:600}
+.api-info-text a:hover{text-decoration:underline}
+.input-wrap{position:relative;margin-bottom:16px}
+.input-wrap label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.input-wrap input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:13px 18px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s}
+.input-wrap input:focus{border-color:var(--p);background:rgba(124,58,237,.07)}
+.input-wrap input::placeholder{color:rgba(255,255,255,.2)}
+
+/* ─ DROP ZONE ─ */
+.drop-zone{border:2px dashed rgba(124,58,237,.35);border-radius:16px;padding:48px 24px;text-align:center;background:rgba(124,58,237,.04);cursor:pointer;transition:all .25s;margin-bottom:20px;position:relative}
+.drop-zone.drag-over{border-color:var(--p);background:rgba(124,58,237,.1);transform:scale(1.01)}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop-icon{font-size:3rem;margin-bottom:16px;display:block}
+.drop-text{font-size:1rem;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px}
+.drop-sub{font-size:.82rem;color:var(--muted)}
+.file-chosen{display:none;align-items:center;gap:10px;padding:12px 18px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:10px;margin-top:14px;font-size:.88rem;color:#34d399;font-weight:500}
+.file-chosen.show{display:flex}
+
+/* ─ SUBMIT BUTTON ─ */
+.btn{width:100%;padding:16px 24px;border:none;border-radius:14px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.3px}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
+.btn-primary:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ─ PROGRESS ─ */
+.progress-wrap{display:none;margin-top:24px}
+.progress-wrap.show{display:block}
+.progress-steps{display:flex;flex-direction:column;gap:12px}
+.p-step{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;transition:all .3s}
+.p-step.active{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.4)}
+.p-step.done{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3)}
+.p-step-icon{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:all .3s}
+.p-step.active .p-step-icon{border-color:var(--p);background:rgba(124,58,237,.2);animation:spin-border 1s linear infinite}
+.p-step.done .p-step-icon{border-color:#34d399;background:rgba(52,211,153,.15)}
+@keyframes spin-border{to{transform:rotate(360deg)}}
+.p-step-label{font-size:.9rem;font-weight:500;color:var(--muted)}
+.p-step.active .p-step-label{color:var(--text)}
+.p-step.done .p-step-label{color:#34d399}
+.bar-wrap{margin-top:16px;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:2px;transition:width .5s ease}
+
+/* ─ ERROR ─ */
+.error-box{display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:16px 20px;margin-top:20px;font-size:.88rem;color:#fca5a5;line-height:1.6}
+.error-box.show{display:block}
+
+/* ─ FEATURES ─ */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+@media(max-width:580px){.features{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px}
+.feat-icon{font-size:1.6rem;margin-bottom:10px}
+.feat-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:5px}
+.feat-desc{font-size:.78rem;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge"><span class="badge-dot"></span>Powered by Google Gemini AI · 100% Free</div>
+    <h1><span class="grad">MrPortFoLio</span></h1>
+    <p class="subtitle" style="font-size:1.15rem;font-weight:500;color:rgba(255,255,255,.6);margin-bottom:10px">Turn Your Resume Into a Professional Portfolio</p>
+    <p class="subtitle">Gemini AI deeply analyzes your resume and <strong style="color:#a78bfa">generates</strong> polished, professional portfolio content — not a copy-paste, a real upgrade.</p>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step"><div class="step-icon">🔑</div><div class="step-n">Step 1</div><div class="step-lbl">Add API Key</div></div>
+    <div class="step"><div class="step-icon">📄</div><div class="step-n">Step 2</div><div class="step-lbl">Upload PDF</div></div>
+    <div class="step"><div class="step-icon">✨</div><div class="step-n">Step 3</div><div class="step-lbl">AI Generates</div></div>
+    <div class="step"><div class="step-icon">🌐</div><div class="step-n">Step 4</div><div class="step-lbl">Share Online</div></div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">🔑</div>
+      <span>Gemini API Key <span style="color:var(--muted);font-weight:400;font-size:.85rem">(free — get it in 30 seconds)</span></span>
+    </div>
+
+    <div class="api-info">
+      <div class="api-info-icon">💡</div>
+      <div class="api-info-text">
+        Get your <strong>free</strong> Gemini API key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> — sign in with Google, click <em>"Create API Key"</em>. No credit card required.
+        <br><br>Or add it to your <code>.env</code> file as <code>GEMINI_API_KEY=your_key</code> to skip this field.
+      </div>
+    </div>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="input-wrap">
+        <label>Gemini API Key</label>
+        <input type="password" id="apiKey" name="api_key" placeholder="AIza...your-key-here" autocomplete="off"/>
+      </div>
+
+      <div class="card-title" style="margin-top:8px">
+        <div class="card-icon">📄</div>
+        <span>Upload Your Resume</span>
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" name="resume" accept=".pdf" required/>
+        <span class="drop-icon">📋</span>
+        <div class="drop-text">Drop your PDF resume here</div>
+        <div class="drop-sub">or click to browse · PDF only · text-based (not scanned)</div>
+        <div class="file-chosen" id="fileChosen">📄 <span id="fileName"></span></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        🤖 Analyze with Gemini AI &amp; Build Portfolio
+      </button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
+        <br>
+        <div class="progress-steps">
+          <div class="p-step" id="ps1">
+            <div class="p-step-icon">📖</div>
+            <div class="p-step-label">Reading and extracting PDF text…</div>
+          </div>
+          <div class="p-step" id="ps2">
+            <div class="p-step-icon">✨</div>
+            <div class="p-step-label">Gemini AI analyzing &amp; generating professional content…</div>
+          </div>
+          <div class="p-step" id="ps3">
+            <div class="p-step-icon">🎨</div>
+            <div class="p-step-label">Building your portfolio…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+    </form>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feat">
+      <div class="feat-icon">✨</div>
+      <div class="feat-title">AI Generates, Not Copies</div>
+      <div class="feat-desc">Gemini deeply analyzes your resume and writes a polished professional bio, achievement-focused experience bullets, and compelling project descriptions — all original content.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🎨</div>
+      <div class="feat-title">16 Themes + Live Customization</div>
+      <div class="feat-desc">Choose from 16 stunning color themes, 18 fonts, custom color pickers, and a font-size slider. Customize live — your portfolio, your style.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🌐</div>
+      <div class="feat-title">Real Permanent URL</div>
+      <div class="feat-desc">One click to publish via GitHub Gist — free, instant, permanent link anyone can open. They see your beautiful portfolio page, not code.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dropZone   = document.getElementById('dropZone');
+const fileInput  = document.getElementById('fileInput');
+const fileChosen = document.getElementById('fileChosen');
+const fileName   = document.getElementById('fileName');
+const form       = document.getElementById('uploadForm');
+const submitBtn  = document.getElementById('submitBtn');
+const progressWrap = document.getElementById('progressWrap');
+const progressBar  = document.getElementById('progressBar');
+const errorBox   = document.getElementById('errorBox');
+
+// Drag & drop
+['dragenter','dragover'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add('drag-over'); }));
+['dragleave','drop'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove('drag-over'); }));
+dropZone.addEventListener('drop', ev => {
+  const f = ev.dataTransfer.files[0];
+  if (f) { fileInput.files = ev.dataTransfer.files; showFile(f.name); }
+});
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) showFile(fileInput.files[0].name); });
+function showFile(name) { fileName.textContent = name; fileChosen.classList.add('show'); }
+
+function setStep(n, state) {
+  const el = document.getElementById('ps' + n);
+  el.className = 'p-step ' + state;
+  el.querySelector('.p-step-icon').textContent = state === 'done' ? '✅' : (n === 1 ? '📖' : n === 2 ? '🧠' : '🎨');
+}
+function setBar(pct) { progressBar.style.width = pct + '%'; }
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  errorBox.className = 'error-box';
+  errorBox.textContent = '';
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Processing…';
+  progressWrap.classList.add('show');
+  setStep(1,'active'); setStep(2,''); setStep(3,''); setBar(10);
+
+  const fd = new FormData(form);
+
+  try {
+    await delay(600); setBar(25); setStep(1,'done'); setStep(2,'active'); setBar(35);
+
+    const res  = await fetch('/upload', { method:'POST', body:fd });
+    const json = await res.json();
+
+    if (!res.ok || json.error) throw new Error(json.error || 'Upload failed');
+
+    setBar(80); setStep(2,'done'); setStep(3,'active');
+    await delay(500); setBar(100); setStep(3,'done');
+    await delay(300);
+
+    window.location.href = '/portfolio/' + json.sid;
+  } catch(err) {
+    progressWrap.classList.remove('show');
+    errorBox.textContent = '❌ ' + err.message;
+    errorBox.classList.add('show');
+    submitBtn.disabled = false;
+    submitBtn.textContent = '🤖 Analyze with Gemini AI & Build Portfolio';
+    setStep(1,''); setStep(2,''); setStep(3,'');
+  }
+});
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

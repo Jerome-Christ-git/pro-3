@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{{ data.contact.name or 'Portfolio' }} — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ font | replace(' ','+') }}:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"/>
+
+{% set themes = {
+  'ocean':    {'p':'#0077B6','s':'#00B4D8','bg':'#020B18','card':'#051C30','text':'#E0F4FF','head':'#90D5FF','badge':'#0096C7','btxt':'#020B18','gr':'linear-gradient(135deg,#020B18 0%,#0077B6 100%)','label':'🌊 Ocean'},
+  'emerald':  {'p':'#059669','s':'#34D399','bg':'#022C22','card':'#064E3B','text':'#D1FAE5','head':'#6EE7B7','badge':'#10B981','btxt':'#022C22','gr':'linear-gradient(135deg,#022C22 0%,#059669 100%)','label':'🌿 Emerald'},
+  'violet':   {'p':'#7C3AED','s':'#A78BFA','bg':'#0F0720','card':'#1E0A3C','text':'#EDE9FE','head':'#C4B5FD','badge':'#8B5CF6','btxt':'#0F0720','gr':'linear-gradient(135deg,#0F0720 0%,#7C3AED 100%)','label':'💜 Violet'},
+  'crimson':  {'p':'#DC2626','s':'#F87171','bg':'#1A0505','card':'#2D0A0A','text':'#FEE2E2','head':'#FCA5A5','badge':'#EF4444','btxt':'#1A0505','gr':'linear-gradient(135deg,#1A0505 0%,#9B1C1C 100%)','label':'❤️ Crimson'},
+  'gold':     {'p':'#D97706','s':'#FCD34D','bg':'#1C1003','card':'#2D1B00','text':'#FEF3C7','head':'#FDE68A','badge':'#F59E0B','btxt':'#1C1003','gr':'linear-gradient(135deg,#1C1003 0%,#D97706 100%)','label':'✨ Gold'},
+  'rose':     {'p':'#BE185D','s':'#F9A8D4','bg':'#1A0514','card':'#2D0A26','text':'#FCE7F3','head':'#FBCFE8','badge':'#EC4899','btxt':'#1A0514','gr':'linear-gradient(135deg,#1A0514 0%,#BE185D 100%)','label':'🌸 Rose'},
+  'cyber':    {'p':'#00FF41','s':'#00D4FF','bg':'#050505','card':'#0D1117','text':'#E0E0E0','head':'#00FF41','badge':'#001A0A','btxt':'#00FF41','gr':'linear-gradient(135deg,#050505 0%,#0A1628 100%)','label':'🤖 Cyber'},
+  'slate':    {'p':'#3B82F6','s':'#93C5FD','bg':'#F1F5F9','card':'#FFFFFF','text':'#1E293B','head':'#1E40AF','badge':'#DBEAFE','btxt':'#1D4ED8','gr':'linear-gradient(135deg,#3B82F6 0%,#8B5CF6 100%)','label':'🪨 Slate'},
+  'sunset':   {'p':'#EA580C','s':'#FB923C','bg':'#1A0800','card':'#2D1200','text':'#FFF7ED','head':'#FED7AA','badge':'#F97316','btxt':'#1A0800','gr':'linear-gradient(135deg,#1A0800 0%,#9A3412 50%,#BE185D 100%)','label':'🌅 Sunset'},
+  'midnight': {'p':'#6366F1','s':'#818CF8','bg':'#000010','card':'#0A0A2E','text':'#E0E7FF','head':'#A5B4FC','badge':'#4F46E5','btxt':'#000010','gr':'linear-gradient(135deg,#000010 0%,#1e1b4b 100%)','label':'🌙 Midnight'},
+  'forest':   {'p':'#16A34A','s':'#86EFAC','bg':'#001A00','card':'#022C02','text':'#F0FDF4','head':'#86EFAC','badge':'#15803D','btxt':'#001A00','gr':'linear-gradient(135deg,#001A00 0%,#14532D 100%)','label':'🌲 Forest'},
+  'neon':     {'p':'#F0FF00','s':'#00FFEA','bg':'#030303','card':'#0A0A0A','text':'#F5F5F5','head':'#F0FF00','badge':'#333300','btxt':'#030303','gr':'linear-gradient(135deg,#030303 0%,#0D0D3D 100%)','label':'⚡ Neon'},
+  'arctic':   {'p':'#0EA5E9','s':'#BAE6FD','bg':'#F0F9FF','card':'#FFFFFF','text':'#0C4A6E','head':'#0369A1','badge':'#E0F2FE','btxt':'#0369A1','gr':'linear-gradient(135deg,#BAE6FD 0%,#0EA5E9 100%)','label':'🧊 Arctic'},
+  'copper':   {'p':'#B45309','s':'#FCD34D','bg':'#1C1000','card':'#2D1A00','text':'#FEF3C7','head':'#FDE68A','badge':'#92400E','btxt':'#1C1000','gr':'linear-gradient(135deg,#1C1000 0%,#78350F 100%)','label':'🔶 Copper'},
+  'lavender': {'p':'#9333EA','s':'#E879F9','bg':'#0D0015','card':'#1A0030','text':'#FAF5FF','head':'#D8B4FE','badge':'#7E22CE','btxt':'#0D0015','gr':'linear-gradient(135deg,#0D0015 0%,#4A044E 100%)','label':'🪻 Lavender'},
+  'candy':    {'p':'#DB2777','s':'#67E8F9','bg':'#0D001A','card':'#1A0030','text':'#FDF4FF','head':'#F0ABFC','badge':'#A21CAF','btxt':'#0D001A','gr':'linear-gradient(135deg,#0D001A 0%,#831843 50%,#0E7490 100%)','label':'🍭 Candy'},
+} %}
+
+{% set t = themes.get(theme, themes['ocean']) %}
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --p:{{ t.p }};--s:{{ t.s }};--bg:{{ t.bg }};--card:{{ t.card }};
+  --text:{{ t.text }};--head:{{ t.head }};--badge:{{ t.badge }};--btxt:{{ t.btxt }};
+  --gr:{{ t.gr }};--font:'{{ font }}',sans-serif;
+  --radius:16px;--shadow:0 8px 40px rgba(0,0,0,.4);
+  --border:rgba(255,255,255,.07);
+  --fs:{{ font_size | default('1') }}rem;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;font-size:var(--fs)}
+
+/* ─ NAV ─ */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(0,0,0,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:all .3s}
+.nav-brand{font-weight:800;font-size:1.05rem;background:linear-gradient(90deg,var(--p),var(--s));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.3px}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;font-weight:500;opacity:.7;transition:opacity .2s}
+.nav-links a:hover{opacity:1;color:var(--s)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-btn{padding:7px 18px;border-radius:50px;font-family:var(--font);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.nb-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.nb-ghost:hover{border-color:var(--s);color:var(--s)}
+
+{% if not standalone %}
+/* ─ THEME PANEL ─ */
+.theme-panel{position:fixed;right:0;top:62px;width:300px;height:calc(100vh - 62px);background:rgba(5,3,18,.97);backdrop-filter:blur(20px);border-left:1px solid rgba(255,255,255,.1);z-index:998;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:20px}
+.theme-panel.open{transform:translateX(0)}
+.tp-title{font-size:.82rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--s);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.tp-section{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.06)}
+.tp-section:last-child{border-bottom:none}
+.tp-label{font-size:.68rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block;font-weight:700}
+
+/* Theme swatches — 4 per row */
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.t-swatch{width:100%;aspect-ratio:1;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative;overflow:hidden}
+.t-swatch.active{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 12px rgba(255,255,255,.2)}
+.t-swatch:hover{transform:scale(1.08);border-color:rgba(255,255,255,.5)}
+.t-swatch-label{position:absolute;bottom:0;left:0;right:0;font-size:.44rem;font-weight:700;text-align:center;padding:2px;background:rgba(0,0,0,.6);color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden}
+.t-swatch:hover .t-swatch-label{opacity:1}
+
+/* Custom color pickers */
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.color-item{display:flex;flex-direction:column;gap:5px}
+.color-item label{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.color-item-row{display:flex;align-items:center;gap:8px}
+.color-preview{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.15);flex-shrink:0;cursor:pointer;transition:transform .2s}
+.color-preview:hover{transform:scale(1.1)}
+.color-hex{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:5px 8px;color:#fff;font-size:.72rem;font-family:monospace;outline:none;width:0}
+.color-hex:focus{border-color:var(--p)}
+input[type=color]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+
+/* Fonts */
+.font-list{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto}
+.font-list::-webkit-scrollbar{width:3px}
+.font-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+.font-opt{padding:7px 12px;border-radius:8px;font-size:.8rem;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);transition:all .2s;text-align:left}
+.font-opt:hover,.font-opt.active{background:rgba(255,255,255,.08);border-color:var(--p);color:var(--s)}
+
+/* Font size */
+.size-row{display:flex;align-items:center;gap:10px}
+.size-row input[type=range]{flex:1;accent-color:var(--p);cursor:pointer}
+.size-val{font-size:.75rem;color:var(--s);font-weight:700;min-width:28px;text-align:right}
+
+/* Panel action buttons */
+.tp-actions{display:flex;flex-direction:column;gap:8px}
+.tp-btn{width:100%;padding:11px;border:none;border-radius:10px;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.tp-dl{background:linear-gradient(135deg,var(--p),var(--s));color:#fff}
+.tp-dl:hover{opacity:.85;transform:translateY(-1px)}
+.tp-pub{background:linear-gradient(135deg,#059669,#34d399);color:#fff}
+.tp-pub:hover{opacity:.85;transform:translateY(-1px)}
+.tp-new{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--text)}
+.tp-new:hover{background:rgba(255,255,255,.13)}
+
+/* ─ DOWNLOAD BAR ─ */
+.dl-bar{position:fixed;bottom:0;left:0;right:0;z-index:990;background:rgba(0,0,0,.85);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dl-left{font-size:.82rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl-left strong{color:var(--s)}
+.dl-pub-url{color:#34d399;font-weight:600;font-size:.78rem;text-decoration:none;word-break:break-all}
+.dl-pub-url:hover{text-decoration:underline}
+.dl-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dl-btn{padding:8px 18px;border-radius:9px;font-family:var(--font);font-size:.8rem;font-weight:700;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.dl-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--text)}
+.dl-ghost:hover{background:rgba(255,255,255,.14)}
+.dl-primary{background:linear-gradient(135deg,var(--p),var(--s));color:#fff}
+.dl-primary:hover{opacity:.85;transform:translateY(-1px)}
+.dl-publish{background:linear-gradient(135deg,#059669,#34d399);color:#fff}
+.dl-publish:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ─ PUBLISH MODAL ─ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#0d0b1e;border:1px solid rgba(255,255,255,.12);border-radius:20px;width:100%;max-width:540px;padding:32px;position:relative;animation:modal-in .25s ease}
+@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:rgba(255,255,255,.35);font-size:1.4rem;cursor:pointer;transition:color .2s;line-height:1}
+.modal-close:hover{color:#fff}
+.modal-title{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:5px}
+.modal-sub{font-size:.83rem;color:rgba(255,255,255,.4);margin-bottom:22px;line-height:1.6}
+.modal-highlight{color:#34d399;font-weight:700}
+.modal-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.m-step{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.5}
+.m-step-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;flex-shrink:0}
+.m-step a{color:#60a5fa;font-weight:600;text-decoration:none}
+.m-step a:hover{text-decoration:underline}
+.modal-input-wrap{margin-bottom:14px}
+.modal-input-wrap label{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.modal-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 15px;color:#fff;font-family:inherit;font-size:.88rem;outline:none;transition:border-color .2s}
+.modal-input:focus{border-color:var(--p)}
+.modal-or{text-align:center;font-size:.75rem;color:rgba(255,255,255,.25);margin:10px 0;position:relative}
+.modal-or::before,.modal-or::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:rgba(255,255,255,.08)}
+.modal-or::before{left:0}.modal-or::after{right:0}
+.modal-btn{width:100%;padding:13px;border:none;border-radius:11px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+.modal-btn-green{background:linear-gradient(135deg,#059669,#34d399);color:#fff}
+.modal-btn-green:hover{opacity:.88;transform:translateY(-1px)}
+.modal-btn-green:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.modal-btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.modal-btn-ghost:hover{background:rgba(255,255,255,.1)}
+.modal-spinner{display:none;text-align:center;padding:18px;color:rgba(255,255,255,.5);font-size:.87rem}
+.modal-spinner.show{display:block}
+.modal-result{display:none;margin-top:18px;background:rgba(5,150,105,.1);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:18px}
+.modal-result.show{display:block}
+.modal-result-hd{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#34d399;margin-bottom:10px}
+.modal-url-row{display:flex;gap:7px;align-items:center}
+.modal-url{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;color:#93c5fd;font-size:.78rem;word-break:break-all;font-family:monospace}
+.modal-copy{padding:9px 14px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:all .2s;font-family:inherit}
+.modal-copy:hover{background:rgba(255,255,255,.2)}
+.modal-open-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:11px;border-radius:10px;text-align:center;background:linear-gradient(135deg,#059669,#34d399);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;transition:opacity .2s}
+.modal-open-link:hover{opacity:.85}
+.modal-error{display:none;margin-top:12px;padding:11px 15px;background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.25);border-radius:10px;font-size:.8rem;color:#fca5a5;line-height:1.5}
+.modal-error.show{display:block}
+{% endif %}
+
+/* ─ HERO ─ */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--gr);position:relative;overflow:hidden;padding:80px 5% 60px;text-align:center}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,255,255,.04) 0%,transparent 70%)}
+#hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--bg))}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.avatar{width:120px;height:120px;border-radius:50%;margin:0 auto 28px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:900;color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.1),var(--shadow);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-name{font-size:clamp(2.4rem,5vw,4rem);font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:10px;line-height:1.05}
+.hero-role{font-size:1.1rem;color:rgba(255,255,255,.65);margin-bottom:24px;font-weight:400}
+.hero-summary{max-width:620px;margin:0 auto 36px;font-size:.97rem;color:rgba(255,255,255,.6);line-height:1.8}
+.hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.h-link{padding:9px 22px;border-radius:50px;font-size:.82rem;font-weight:600;text-decoration:none;transition:all .2s;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.h-link:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.scroll-cue{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);font-size:1.5rem;opacity:.4;animation:bob 2s ease-in-out infinite;cursor:pointer;z-index:2}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ─ SECTIONS ─ */
+section{padding:90px 5%}
+.container{max-width:1100px;margin:0 auto}
+.sec-header{margin-bottom:48px}
+.sec-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--head);letter-spacing:-.5px;display:flex;align-items:center;gap:14px}
+.sec-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--p),transparent);border-radius:2px}
+.sec-sub{font-size:.9rem;color:rgba(255,255,255,.35);margin-top:8px}
+
+/* ─ SKILLS ─ */
+#skills{background:rgba(0,0,0,.2)}
+.skill-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.s-tab{padding:6px 18px;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);transition:all .2s;font-family:var(--font)}
+.s-tab.active,.s-tab:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.skills-group{display:none}
+.skills-group.show{display:block}
+.skills-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.sk{background:var(--badge);color:var(--btxt);padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:700;cursor:default;transition:transform .2s,box-shadow .2s;letter-spacing:.2px}
+.sk:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+
+/* ─ EXPERIENCE ─ */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--p),transparent)}
+.t-item{position:relative;margin-bottom:36px}
+.t-dot{position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;border:2px solid var(--p);background:var(--bg)}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 30px;transition:transform .2s,box-shadow .2s}
+.t-card:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.t-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.t-title{font-size:1.05rem;font-weight:700;color:var(--head)}
+.t-date{font-size:.75rem;color:var(--p);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:4px 12px;border-radius:50px;white-space:nowrap}
+.t-company{font-size:.9rem;color:var(--s);font-weight:500;margin-bottom:14px}
+.t-location{font-size:.78rem;color:rgba(255,255,255,.35)}
+.t-bullets{list-style:none;padding:0}
+.t-bullets li{position:relative;padding-left:18px;margin-bottom:7px;font-size:.88rem;color:rgba(255,255,255,.68);line-height:1.6}
+.t-bullets li::before{content:'▸';position:absolute;left:0;color:var(--s);font-size:.8rem}
+
+/* ─ EDUCATION ─ */
+#education{background:rgba(0,0,0,.1)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;transition:transform .2s}
+.edu-card:hover{transform:translateY(-4px)}
+.edu-degree{font-size:1rem;font-weight:700;color:var(--head);margin-bottom:6px}
+.edu-inst{font-size:.88rem;color:var(--s);font-weight:500}
+.edu-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.edu-tag{font-size:.75rem;padding:3px 12px;border-radius:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5)}
+
+/* ─ PROJECTS ─ */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,.05),transparent);pointer-events:none}
+.proj-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.proj-title{font-size:1rem;font-weight:700;color:var(--head)}
+.proj-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.7;flex:1}
+.proj-tech{display:flex;flex-wrap:wrap;gap:7px}
+.proj-tech span{font-size:.73rem;padding:3px 11px;border-radius:50px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--s);font-weight:500}
+.proj-link{font-size:.78rem;color:var(--p);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:color .2s}
+.proj-link:hover{color:var(--s)}
+
+/* ─ CERTIFICATIONS ─ */
+#certifications{background:rgba(0,0,0,.15)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;display:flex;gap:16px;align-items:flex-start;transition:transform .2s}
+.cert-card:hover{transform:translateX(4px)}
+.cert-icon{font-size:1.6rem;flex-shrink:0}
+.cert-name{font-size:.92rem;font-weight:700;color:var(--head);margin-bottom:4px}
+.cert-issuer{font-size:.78rem;color:var(--s)}
+.cert-date{font-size:.73rem;color:rgba(255,255,255,.35);margin-top:4px}
+
+/* ─ ACHIEVEMENTS / OTHER ─ */
+.ach-list{display:flex;flex-direction:column;gap:12px}
+.ach-item{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:transform .2s}
+.ach-item:hover{transform:translateX(6px);border-color:rgba(255,255,255,.15)}
+.ach-icon{font-size:1.2rem;flex-shrink:0}
+.ach-text{font-size:.88rem;line-height:1.6}
+
+/* ─ LANGUAGES ─ */
+#languages{background:rgba(0,0,0,.15)}
+.lang-grid{display:flex;flex-wrap:wrap;gap:14px}
+.lang-pill{background:var(--card);border:1px solid var(--border);border-radius:50px;padding:10px 28px;font-size:.88rem;font-weight:600;color:var(--head);transition:all .2s}
+.lang-pill:hover{background:var(--p);color:#fff;border-color:var(--p);transform:scale(1.05)}
+
+/* ─ INTERESTS ─ */
+.int-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.int-tag{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:.82rem;color:rgba(255,255,255,.55);transition:all .2s}
+.int-tag:hover{background:rgba(255,255,255,.1);color:var(--text)}
+
+/* ─ CONTACT ─ */
+#contact{background:rgba(0,0,0,.2)}
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.c-card{display:flex;align-items:center;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:all .2s}
+.c-card:hover{transform:translateY(-3px);border-color:var(--s);box-shadow:var(--shadow)}
+.c-icon{font-size:1.6rem;flex-shrink:0}
+.c-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:4px}
+.c-value{font-size:.88rem;font-weight:600;color:var(--head);word-break:break-all}
+
+/* ─ FOOTER ─ */
+footer{padding:40px 5%;text-align:center;border-top:1px solid var(--border);font-size:.82rem;color:rgba(255,255,255,.25)}
+footer span{color:var(--s)}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:640px){
+  nav{padding:0 16px}
+  .nav-links{display:none}
+  section{padding:60px 16px}
+  .timeline{padding-left:24px}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--p);border-radius:3px}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-brand">MrPortFoLio</div>
+  <ul class="nav-links">
+    {% if data.summary %}<li><a href="#hero">About</a></li>{% endif %}
+    {% if data.skills %}<li><a href="#skills">Skills</a></li>{% endif %}
+    {% if data.experience %}<li><a href="#experience">Experience</a></li>{% endif %}
+    {% if data.education %}<li><a href="#education">Education</a></li>{% endif %}
+    {% if data.projects %}<li><a href="#projects">Projects</a></li>{% endif %}
+    {% if data.certifications %}<li><a href="#certifications">Certs</a></li>{% endif %}
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  {% if not standalone %}
+  <div class="nav-actions">
+    <button class="nav-btn nb-ghost" onclick="togglePanel()">🎨 Customize</button>
+  </div>
+  {% endif %}
+</nav>
+
+{% if not standalone %}
+<!-- ═══════════════════════════ THEME PANEL ═══════════════════════════ -->
+<div class="theme-panel" id="themePanel">
+  <div class="tp-title">🎨 Customize Your Portfolio</div>
+
+  <!-- 16 Theme Swatches -->
+  <div class="tp-section">
+    <span class="tp-label">Color Theme — 16 options</span>
+    <div class="theme-grid">
+      {% for tid, tc in themes.items() %}
+      <div class="t-swatch {% if tid == theme %}active{% endif %}"
+           style="background:{{ tc.gr }}"
+           onclick="applyTheme('{{ tid }}')"
+           title="{{ tc.label }}">
+        <span class="t-swatch-label">{{ tc.label.split(' ')[1] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Custom Colors -->
+  <div class="tp-section">
+    <span class="tp-label">Custom Colors</span>
+    <div class="color-row">
+      <div class="color-item">
+        <label>Primary</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevP" style="background:{{ t.p }}" onclick="document.getElementById('pickP').click()"></div>
+          <input type="color" id="pickP" value="{{ t.p }}" oninput="updateCustomColor('p',this.value)">
+          <input type="text" class="color-hex" id="hexP" value="{{ t.p }}" maxlength="7" oninput="hexInput('p',this.value)">
+        </div>
+      </div>
+      <div class="color-item">
+        <label>Accent</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevS" style="background:{{ t.s }}" onclick="document.getElementById('pickS').click()"></div>
+          <input type="color" id="pickS" value="{{ t.s }}" oninput="updateCustomColor('s',this.value)">
+          <input type="text" class="color-hex" id="hexS" value="{{ t.s }}" maxlength="7" oninput="hexInput('s',this.value)">
+        </div>
+      </div>
+      <div class="color-item">
+        <label>Background</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevBg" style="background:{{ t.bg }}" onclick="document.getElementById('pickBg').click()"></div>
+          <input type="color" id="pickBg" value="{{ t.bg }}" oninput="updateCustomColor('bg',this.value)">
+          <input type="text" class="color-hex" id="hexBg" value="{{ t.bg }}" maxlength="7" oninput="hexInput('bg',this.value)">
+        </div>
+      </div>
+      <div class="color-item">
+        <label>Card BG</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevCard" style="background:{{ t.card }}" onclick="document.getElementById('pickCard').click()"></div>
+          <input type="color" id="pickCard" value="{{ t.card }}" oninput="updateCustomColor('card',this.value)">
+          <input type="text" class="color-hex" id="hexCard" value="{{ t.card }}" maxlength="7" oninput="hexInput('card',this.value)">
+        </div>
+      </div>
+      <div class="color-item">
+        <label>Text Color</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevText" style="background:{{ t.text }}" onclick="document.getElementById('pickText').click()"></div>
+          <input type="color" id="pickText" value="{{ t.text }}" oninput="updateCustomColor('text',this.value)">
+          <input type="text" class="color-hex" id="hexText" value="{{ t.text }}" maxlength="7" oninput="hexInput('text',this.value)">
+        </div>
+      </div>
+      <div class="color-item">
+        <label>Heading</label>
+        <div class="color-item-row">
+          <div class="color-preview" id="prevHead" style="background:{{ t.head }}" onclick="document.getElementById('pickHead').click()"></div>
+          <input type="color" id="pickHead" value="{{ t.head }}" oninput="updateCustomColor('head',this.value)">
+          <input type="text" class="color-hex" id="hexHead" value="{{ t.head }}" maxlength="7" oninput="hexInput('head',this.value)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Font -->
+  <div class="tp-section">
+    <span class="tp-label">Font Family — 18 options</span>
+    <div class="font-list" id="fontList">
+      {% for f in ['Inter','Poppins','Montserrat','Raleway','Nunito','Space Grotesk','DM Sans','Outfit','Plus Jakarta Sans','Syne','Josefin Sans','Playfair Display','Merriweather','Lora','Space Mono','Roboto Mono','Roboto','Open Sans'] %}
+      <button class="font-opt {% if f == font %}active{% endif %}"
+              style="font-family:'{{ f }}',sans-serif"
+              onclick="applyFont('{{ f }}')">{{ f }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Font Size -->
+  <div class="tp-section">
+    <span class="tp-label">Font Size</span>
+    <div class="size-row">
+      <span style="font-size:.7rem;color:rgba(255,255,255,.3)">A</span>
+      <input type="range" id="fontSizeSlider" min="85" max="115" value="100" step="5" oninput="applyFontSize(this.value)">
+      <span style="font-size:.9rem;color:rgba(255,255,255,.3)">A</span>
+      <span class="size-val" id="sizeVal">100%</span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="tp-section">
+    <div class="tp-actions">
+      <a id="panelDlBtn" href="/download/{{ sid }}?theme={{ theme }}&font={{ font | urlencode }}" class="tp-btn tp-dl">⬇️ Download HTML</a>
+      <button onclick="openPublishModal()" class="tp-btn tp-pub">🌐 Get Permanent URL</button>
+      <a href="/" class="tp-btn tp-new">← Upload New Resume</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PUBLISH MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="publishModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closePublishModal()">✕</button>
+    <div class="modal-title">🌐 Get a Permanent URL</div>
+    <div class="modal-sub">
+      Publish to <span class="modal-highlight">GitHub Gist</span> — free, no credit card needed. Anyone who clicks your link sees your portfolio rendered as a <strong style="color:#fff">beautiful webpage</strong>, not code — permanently.
+    </div>
+
+    <div class="modal-steps">
+      <div class="m-step">
+        <div class="m-step-num">1</div>
+        <div>Go to <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a> — log in or sign up free</div>
+      </div>
+      <div class="m-step">
+        <div class="m-step-num">2</div>
+        <div>Name it <strong style="color:#fff">Portfolio</strong> · set expiration to <strong style="color:#fff">No expiration</strong> · tick only <strong style="color:#93c5fd">✓ gist</strong> → click <strong style="color:#fff">Generate token</strong> → copy it</div>
+      </div>
+      <div class="m-step">
+        <div class="m-step-num">3</div>
+        <div>Paste the token below → click Publish → you get a real webpage URL anyone can open</div>
+      </div>
+    </div>
+
+    <div class="modal-input-wrap">
+      <label>Your GitHub Personal Access Token</label>
+      <input class="modal-input" type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
+    </div>
+
+    <button class="modal-btn modal-btn-green" id="publishBtn" onclick="doPublish()">
+      🚀 Publish — Get My Permanent Link
+    </button>
+
+    <div class="modal-spinner" id="publishSpinner">
+      ⏳ Publishing to GitHub… this takes 5–10 seconds
+    </div>
+    <div class="modal-result" id="publishResult">
+      <div class="modal-result-hd">✅ Your Portfolio is Live — Permanent Link!</div>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.6">
+        Anyone who clicks this link sees your portfolio rendered as a <strong style="color:#34d399">beautiful webpage</strong> — not code. Share it on LinkedIn, email, WhatsApp — it works forever.
+      </p>
+      <div class="modal-url-row">
+        <div class="modal-url" id="publishedUrlText"></div>
+        <button class="modal-copy" onclick="copyUrl()">Copy</button>
+      </div>
+      <a class="modal-open-link" id="publishedLink" href="#" target="_blank">🔗 Open My Portfolio →</a>
+    </div>
+    <div class="modal-error" id="publishError"></div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="avatar">{{ (data.contact.name or 'P')[0].upper() }}</div>
+    <h1 class="hero-name">{{ data.contact.name or 'Your Name' }}</h1>
+    {% if data.headline %}
+    <p class="hero-role">{{ data.headline }}</p>
+    {% elif data.experience %}
+    <p class="hero-role">{{ data.experience[0].title }}{% if data.experience[0].company %} · {{ data.experience[0].company }}{% endif %}</p>
+    {% endif %}
+    {% if data.summary %}
+    <p class="hero-summary">{{ data.summary }}</p>
+    {% endif %}
+    <div class="hero-links">
+      {% if data.contact.email %}<a class="h-link" href="mailto:{{ data.contact.email }}">✉ Email</a>{% endif %}
+      {% if data.contact.linkedin %}<a class="h-link" href="{{ data.contact.linkedin }}" target="_blank" rel="noopener">💼 LinkedIn</a>{% endif %}
+      {% if data.contact.github %}<a class="h-link" href="{{ data.contact.github }}" target="_blank" rel="noopener">🐙 GitHub</a>{% endif %}
+      {% if data.contact.website %}<a class="h-link" href="{{ data.contact.website }}" target="_blank" rel="noopener">🌐 Website</a>{% endif %}
+      {% if data.contact.phone %}<a class="h-link" href="tel:{{ data.contact.phone }}">📱 {{ data.contact.phone }}</a>{% endif %}
+      {% if data.contact.location %}<span class="h-link">📍 {{ data.contact.location }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="scroll-cue" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">↓</div>
+</section>
+
+<!-- SKILLS -->
+{% if data.skills %}
+<section id="skills">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <div class="sec-title">⚡ Skills &amp; Technologies</div>
+      <div class="sec-sub">{{ data.skills | length }} skills detected by Gemini AI</div>
+    </div>
+    {% set sr = data.skills_raw %}
+    {% if sr and sr is mapping and sr.keys()|list|length > 1 %}
+    <div class="skill-tabs">
+      <button class="s-tab active" onclick="showGroup('all',this)">All</button>
+      {% if sr.technical %}<button class="s-tab" onclick="showGroup('tech',this)">Technical</button>{% endif %}
+      {% if sr.tools %}<button class="s-tab" onclick="showGroup('tools',this)">Tools</button>{% endif %}
+      {% if sr.soft %}<button class="s-tab" onclick="showGroup('soft',this)">Soft Skills</button>{% endif %}
+    </div>
+    <div id="sg-all" class="skills-group show"><div class="skills-cloud">{% for s in data.skills %}<span class="sk">{{ s }}</span>{% endfor %}</div></div>
+    {% if sr.technical %}<div id="sg-tech" class="skills-group"><div class="skills-cloud">{% for s in sr.technical %}<span class="sk">{{ s }}</span>{% endfor %}</div></div>{% endif %}
+    {% if sr.tools %}<div id="sg-tools" class="skills-group"><div class="skills-cloud">{% for s in sr.tools %}<span class="sk">{{ s }}</span>{% endfor %}</div></div>{% endif %}
+    {% if sr.soft %}<div id="sg-soft" class="skills-group"><div class="skills-cloud">{% for s in sr.soft %}<span class="sk">{{ s }}</span>{% endfor %}</div></div>{% endif %}
+    {% else %}
+    <div class="skills-cloud">{% for s in data.skills %}<span class="sk">{{ s }}</span>{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- EXPERIENCE -->
+{% if data.experience %}
+<section id="experience">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <div class="sec-title">💼 Work Experience</div>
+      <div class="sec-sub">{{ data.experience | length }} position{% if data.experience|length != 1 %}s{% endif %}</div>
+    </div>
+    <div class="timeline">
+      {% for exp in data.experience %}
+      <div class="t-item fade-in">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-title">{{ exp.title or '' }}</div>
+            {% if exp.start_date or exp.end_date %}
+            <div class="t-date">{{ exp.start_date or '' }}{% if exp.start_date and exp.end_date %} – {% endif %}{{ exp.end_date or '' }}</div>
+            {% endif %}
+          </div>
+          {% if exp.company %}<div class="t-company">{{ exp.company }}{% if exp.location %} · <span class="t-location">{{ exp.location }}</span>{% endif %}</div>{% endif %}
+          {% if exp.bullets %}<ul class="t-bullets">{% for b in exp.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- EDUCATION -->
+{% if data.education %}
+<section id="education">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">🎓 Education</div></div>
+    <div class="edu-grid">
+      {% for edu in data.education %}
+      <div class="edu-card fade-in">
+        <div class="edu-degree">{{ edu.degree or '' }}</div>
+        {% if edu.institution %}<div class="edu-inst">{{ edu.institution }}</div>{% endif %}
+        <div class="edu-meta">
+          {% if edu.start_date or edu.end_date %}<span class="edu-tag">📅 {{ edu.start_date or '' }}{% if edu.start_date and edu.end_date %} – {% endif %}{{ edu.end_date or '' }}</span>{% endif %}
+          {% if edu.location %}<span class="edu-tag">📍 {{ edu.location }}</span>{% endif %}
+          {% if edu.gpa %}<span class="edu-tag">📊 GPA: {{ edu.gpa }}</span>{% endif %}
+        </div>
+        {% if edu.details %}<ul class="t-bullets" style="margin-top:12px">{% for d in edu.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- PROJECTS -->
+{% if data.projects %}
+<section id="projects">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <div class="sec-title">🚀 Projects</div>
+      <div class="sec-sub">{{ data.projects | length }} project{% if data.projects|length != 1 %}s{% endif %} built</div>
+    </div>
+    <div class="proj-grid">
+      {% for proj in data.projects %}
+      <div class="proj-card fade-in">
+        <div class="proj-title">{{ proj.title or '' }}</div>
+        {% if proj.description %}<div class="proj-desc">{{ proj.description }}</div>{% endif %}
+        {% if proj.technologies %}<div class="proj-tech">{% for t in proj.technologies %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+        {% if proj.link %}<a class="proj-link" href="{{ proj.link }}" target="_blank">🔗 View Project →</a>{% endif %}
+        {% if proj.date %}<div style="font-size:.75rem;color:rgba(255,255,255,.3)">{{ proj.date }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- CERTIFICATIONS -->
+{% if data.certifications %}
+<section id="certifications">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">🏆 Certifications</div></div>
+    <div class="cert-grid">
+      {% for cert in data.certifications %}
+      <div class="cert-card fade-in">
+        <div class="cert-icon">🎖</div>
+        <div>
+          <div class="cert-name">{{ cert.name or cert }}</div>
+          {% if cert is mapping %}{% if cert.issuer %}<div class="cert-issuer">{{ cert.issuer }}</div>{% endif %}{% if cert.date %}<div class="cert-date">{{ cert.date }}</div>{% endif %}{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if data.achievements %}
+<section id="achievements">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">🌟 Achievements</div></div>
+    <div class="ach-list">{% for a in data.achievements %}<div class="ach-item fade-in"><span class="ach-icon">⭐</span><span class="ach-text">{{ a }}</span></div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if data.languages_spoken %}
+<section id="languages">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">🌐 Languages</div></div>
+    <div class="lang-grid">{% for l in data.languages_spoken %}<div class="lang-pill">{{ l }}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if data.volunteering %}
+<section id="volunteering">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">🤝 Volunteering</div></div>
+    <div class="ach-list">{% for v in data.volunteering %}<div class="ach-item fade-in"><span class="ach-icon">💙</span><span class="ach-text">{{ v }}</span></div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if data.interests %}
+<section id="interests" style="background:rgba(0,0,0,.1)">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">❤️ Interests</div></div>
+    <div class="int-cloud">{% for i in data.interests %}<span class="int-tag">{{ i }}</span>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-header fade-in"><div class="sec-title">📬 Get In Touch</div></div>
+    <div class="contact-cards">
+      {% if data.contact.email %}<a class="c-card fade-in" href="mailto:{{ data.contact.email }}"><span class="c-icon">✉️</span><div><div class="c-label">Email</div><div class="c-value">{{ data.contact.email }}</div></div></a>{% endif %}
+      {% if data.contact.phone %}<div class="c-card fade-in"><span class="c-icon">📱</span><div><div class="c-label">Phone</div><div class="c-value">{{ data.contact.phone }}</div></div></div>{% endif %}
+      {% if data.contact.linkedin %}<a class="c-card fade-in" href="{{ data.contact.linkedin }}" target="_blank"><span class="c-icon">💼</span><div><div class="c-label">LinkedIn</div><div class="c-value">View Profile →</div></div></a>{% endif %}
+      {% if data.contact.github %}<a class="c-card fade-in" href="{{ data.contact.github }}" target="_blank"><span class="c-icon">🐙</span><div><div class="c-label">GitHub</div><div class="c-value">View Repos →</div></div></a>{% endif %}
+      {% if data.contact.website %}<a class="c-card fade-in" href="{{ data.contact.website }}" target="_blank"><span class="c-icon">🌐</span><div><div class="c-label">Website</div><div class="c-value">Visit →</div></div></a>{% endif %}
+      {% if data.contact.location %}<div class="c-card fade-in"><span class="c-icon">📍</span><div><div class="c-label">Location</div><div class="c-value">{{ data.contact.location }}</div></div></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ❤️ using <span>Gemini AI</span> · <span style="color:var(--p)">MrPortFoLio</span></p>
+</footer>
+
+{% if not standalone %}
+<!-- DOWNLOAD BAR -->
+<div class="dl-bar">
+  <div class="dl-left">
+    <strong>{{ data.contact.name or 'Portfolio' }}</strong>
+    {% if data._published_url is defined and data._published_url %}
+    <span>·</span>
+    <a class="dl-pub-url" href="{{ data._published_url }}" target="_blank">🌐 {{ data._published_url }}</a>
+    {% endif %}
+  </div>
+  <div class="dl-actions">
+    <a class="dl-btn dl-ghost" href="/">← New</a>
+    <a class="dl-btn dl-ghost" id="dlBtn" href="/download/{{ sid }}?theme={{ theme }}&font={{ font | urlencode }}">⬇️ Download</a>
+    <button class="dl-btn dl-primary" onclick="togglePanel()">🎨 Customize</button>
+    <button class="dl-btn dl-publish" onclick="openPublishModal()">🌐 Permanent URL</button>
+  </div>
+</div>
+{% endif %}
+
+<script>
+// ─ Fade-in observer ─
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// ─ Skill tabs ─
+function showGroup(id, btn) {
+  document.querySelectorAll('.skills-group').forEach(g => g.classList.remove('show'));
+  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('sg-' + id);
+  if (el) el.classList.add('show');
+  btn.classList.add('active');
+}
+
+{% if not standalone %}
+// ─ State ─
+const SID = '{{ sid }}';
+let currentTheme = '{{ theme }}';
+let currentFont  = '{{ font }}';
+let fontSize = 100;
+
+// Custom CSS vars (live editing without page reload)
+const root = document.documentElement;
+
+// ─ Panel toggle ─
+function togglePanel() {
+  document.getElementById('themePanel').classList.toggle('open');
+}
+
+// ─ Theme presets ─
+function applyTheme(t) {
+  currentTheme = t;
+  window.location.href = '/portfolio/' + SID + '?theme=' + t + '&font=' + encodeURIComponent(currentFont);
+}
+
+// ─ Font ─
+function applyFont(f) {
+  currentFont = f;
+  // Load the new font dynamically
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g,'+') + ':wght@300;400;500;600;700;800;900&display=swap';
+  document.head.appendChild(link);
+  root.style.setProperty('--font', "'" + f + "', sans-serif");
+  document.body.style.fontFamily = "'" + f + "', sans-serif";
+  document.querySelectorAll('.font-opt').forEach(b => b.classList.toggle('active', b.textContent.trim() === f));
+  updateDownloadLinks();
+}
+
+// ─ Font size ─
+function applyFontSize(val) {
+  fontSize = parseInt(val);
+  document.getElementById('sizeVal').textContent = fontSize + '%';
+  root.style.setProperty('--fs', (fontSize / 100) + 'rem');
+}
+
+// ─ Custom color pickers ─
+const colorMap = {
+  'p':    { cssVar: '--p',    prevId: 'prevP',    pickId: 'pickP',    hexId: 'hexP'    },
+  's':    { cssVar: '--s',    prevId: 'prevS',    pickId: 'pickS',    hexId: 'hexS'    },
+  'bg':   { cssVar: '--bg',   prevId: 'prevBg',   pickId: 'pickBg',   hexId: 'hexBg'   },
+  'card': { cssVar: '--card', prevId: 'prevCard', pickId: 'pickCard', hexId: 'hexCard' },
+  'text': { cssVar: '--text', prevId: 'prevText', pickId: 'pickText', hexId: 'hexText' },
+  'head': { cssVar: '--head', prevId: 'prevHead', pickId: 'pickHead', hexId: 'hexHead' },
+};
+
+function updateCustomColor(key, hex) {
+  const m = colorMap[key];
+  if (!m) return;
+  root.style.setProperty(m.cssVar, hex);
+  document.getElementById(m.prevId).style.background = hex;
+  document.getElementById(m.pickId).value = hex;
+  document.getElementById(m.hexId).value = hex;
+  // Also update gradient for bg changes
+  if (key === 'bg') {
+    const p = getComputedStyle(root).getPropertyValue('--p').trim();
+    root.style.setProperty('--gr', 'linear-gradient(135deg,' + hex + ' 0%,' + p + ' 100%)');
+  }
+}
+
+function hexInput(key, val) {
+  if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+    updateCustomColor(key, val);
+  }
+}
+
+function updateDownloadLinks() {
+  const url = '/download/' + SID + '?theme=' + currentTheme + '&font=' + encodeURIComponent(currentFont);
+  const dl = document.getElementById('dlBtn');
+  const pdl = document.getElementById('panelDlBtn');
+  if (dl) dl.href = url;
+  if (pdl) pdl.href = url;
+}
+updateDownloadLinks();
+
+// ─ Publish modal ─
+function openPublishModal() {
+  document.getElementById('publishModal').classList.add('open');
+  resetModal();
+}
+function closePublishModal() {
+  document.getElementById('publishModal').classList.remove('open');
+}
+document.getElementById('publishModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('publishModal')) closePublishModal();
+});
+function resetModal() {
+  document.getElementById('publishResult').classList.remove('show');
+  document.getElementById('publishError').classList.remove('show');
+  document.getElementById('publishSpinner').classList.remove('show');
+  document.getElementById('publishBtn').disabled = false;
+}
+
+async function doPublish() {
+  const token = document.getElementById('githubToken').value.trim();
+  if (!token) {
+    document.getElementById('publishError').textContent = '⚠️ Please paste your GitHub token above. Follow the 3 steps — it takes under 1 minute and the token is free.';
+    document.getElementById('publishError').classList.add('show');
+    return;
+  }
+  const btn     = document.getElementById('publishBtn');
+  const spinner = document.getElementById('publishSpinner');
+  const result  = document.getElementById('publishResult');
+  const errBox  = document.getElementById('publishError');
+
+  btn.disabled = true;
+  spinner.classList.add('show');
+  result.classList.remove('show');
+  errBox.classList.remove('show');
+
+  try {
+    const res  = await fetch('/publish/' + SID, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ theme: currentTheme, font: currentFont, github_token: token })
+    });
+    const data = await res.json();
+    spinner.classList.remove('show');
+
+    if (!res.ok || data.error) {
+      errBox.textContent = '❌ ' + (data.error || 'Publish failed — please try again.');
+      errBox.classList.add('show');
+      btn.disabled = false;
+      return;
+    }
+
+    // Success — show the rendered portfolio URL
+    document.getElementById('publishedUrlText').textContent = data.url;
+    document.getElementById('publishedLink').href = data.url;
+    result.classList.add('show');
+
+    // Update bottom bar
+    const left = document.querySelector('.dl-left');
+    if (left && !left.querySelector('.dl-pub-url')) {
+      left.insertAdjacentHTML('beforeend',
+        ' <span>·</span> <a class="dl-pub-url" href="' + data.url + '" target="_blank">🌐 ' + data.url + '</a>');
+    }
+  } catch(err) {
+    spinner.classList.remove('show');
+    errBox.textContent = '❌ Network error: ' + err.message;
+    errBox.classList.add('show');
+    btn.disabled = false;
+  }
+}
+
+function copyUrl() {
+  const url = document.getElementById('publishedUrlText').textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.querySelector('.modal-copy');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  }).catch(() => {
+    // Fallback for browsers without clipboard API
+    const el = document.createElement('textarea');
+    el.value = url;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  });
+}
+{% endif %}
+
+// ─ Nav scroll highlight ─
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  navLinks.forEach(a => { a.style.opacity = a.getAttribute('href') === '#' + cur ? '1' : '.6'; });
+  nav.style.background = window.scrollY > 60 ? 'rgba(0,0,0,.78)' : 'rgba(0,0,0,.5)';
+});
+</script>
+</body>
+</html>

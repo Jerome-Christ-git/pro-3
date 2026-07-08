@@ -1,0 +1,131 @@
+{
+  "contact": {
+    "name": "JEROME CHRISTOPHER",
+    "email": "jeromejoeloie@gmail.com",
+    "phone": "+91-6374439414",
+    "location": "Trichy, Tamilnadu",
+    "linkedin": "https://www.linkedin.com/in/jeromejchristopher/",
+    "github": "https://github.com/JeromeChristopherAzure",
+    "website": ""
+  },
+  "headline": "AI/ML Engineer | Deep Learning & Generative AI | Aspiring Professional",
+  "summary": "Jerome Christopher is an aspiring AI & ML Engineer with a robust academic foundation and practical experience in developing intelligent systems. He specializes in deep learning, computer vision, and generative AI, adept at crafting real-time solutions for complex challenges. His portfolio includes innovative projects such as an AI-based copyright risk detection system and a motion-controllable video diffusion model. Driven by a passion for innovation, Jerome aims to leverage his problem-solving skills to create impactful, scalable, and accessible AI-driven solutions for future employers.",
+  "skills": [
+    "Machine Learning",
+    "Python",
+    "Deep Learning",
+    "Computer Vision",
+    "Data Analytics",
+    "PyTorch",
+    "TensorFlow & Keras",
+    "Generative AI",
+    "Microsoft Azure",
+    "Power BI"
+  ],
+  "skills_raw": {
+    "technical": [
+      "Machine Learning",
+      "Python",
+      "Deep Learning",
+      "Computer Vision",
+      "Data Analytics",
+      "PyTorch",
+      "TensorFlow & Keras",
+      "Generative AI",
+      "Microsoft Azure",
+      "Power BI"
+    ],
+    "soft": [],
+    "tools": [],
+    "languages_spoken": []
+  },
+  "experience": [],
+  "education": [
+    {
+      "degree": "B.Tech Artificial Intelligence and Machine Learning",
+      "institution": "K. Ramakrishnan College of Technology",
+      "location": "Trichy, Tamilnadu",
+      "start_date": "2022",
+      "end_date": "2026",
+      "gpa": "7.95/10",
+      "details": []
+    },
+    {
+      "degree": "HSC",
+      "institution": "Sacred Heart Higher Secondary School",
+      "location": "Trichy, Tamilnadu",
+      "start_date": "2021",
+      "end_date": "2022",
+      "gpa": null,
+      "details": []
+    },
+    {
+      "degree": "SSLC",
+      "institution": "St. Arnold’s Matriculation School",
+      "location": "Trichy, Tamilnadu",
+      "start_date": "2019",
+      "end_date": "2020",
+      "gpa": null,
+      "details": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "AI-Based Copyright Risk Detection and Video Sanitization System",
+      "description": "Developed an intelligent AI system to automatically detect and identify copyrighted audio, video, logo, and text content within user-uploaded videos. This system precisely pinpoints risk timestamps and intelligently sanitizes content, ensuring compliance and protecting intellectual property rights.",
+      "technologies": [
+        "Deep Learning",
+        "Computer Vision",
+        "Generative AI",
+        "Python"
+      ],
+      "link": null,
+      "date": "Jan 2026 - Apr 2026"
+    },
+    {
+      "title": "AI-Powered Real-Time Speech-to-Text Subtitle Assistant",
+      "description": "Engineered an AI-driven system designed to convert real-time speech into synchronized subtitles, primarily benefiting hearing-impaired users. The assistant also supports accurate transcription of pre-recorded audio, enhancing accessibility and content consumption.",
+      "technologies": [
+        "Deep Learning",
+        "Python",
+        "Speech Recognition"
+      ],
+      "link": null,
+      "date": "Jun 2025 - Dec 2025"
+    },
+    {
+      "title": "Motion Controllable Video Diffusion Using Real-Time Noise Warping",
+      "description": "Developed an innovative Generative AI model capable of transforming static images into dynamic, motion-based GIFs. This system utilizes real-time noise warping techniques to enable motion control, creating engaging visual content.",
+      "technologies": [
+        "Generative AI",
+        "Deep Learning",
+        "Computer Vision",
+        "Python"
+      ],
+      "link": null,
+      "date": "Jan 2025 - May 2025"
+    },
+    {
+      "title": "Handwritten Digit Recognition Using Webcam",
+      "description": "Built a real-time system for accurately recognizing handwritten digits captured directly through a webcam. This solution leverages Convolutional Neural Networks (CNN) and OpenCV to achieve high-accuracy detection and classification.",
+      "technologies": [
+        "CNN",
+        "OpenCV",
+        "Python",
+        "Deep Learning"
+      ],
+      "link": null,
+      "date": "Aug 2024 - Dec 2024"
+    }
+  ],
+  "certifications": [],
+  "achievements": [
+    "Successfully completed an online course in Generative AI, expanding expertise in cutting-edge AI methodologies.",
+    "Participated in an Ethical Hacking and Cyber Security workshop at NIT, gaining insights into robust system protection.",
+    "Engaged in a Machine Learning Systems workshop at IIT, deepening understanding of scalable ML architectures."
+  ],
+  "languages_spoken": [],
+  "volunteering": [],
+  "publications": [],
+  "interests": []
+}
