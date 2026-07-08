@@ -201,7 +201,12 @@ def _github_gist_deploy(html: str, token: str, name: str = "Portfolio") -> str:
 
 
 if __name__ == "__main__":
-    print("\n🚀  Resume Portfolio Generator")
-    print("   Open  → http://localhost:5000")
-    print("   Portfolios saved in → portfolios/\n")
-    app.run(debug=True, port=5000)
+    print("\n🚀 Resume Portfolio Generator")
+
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )

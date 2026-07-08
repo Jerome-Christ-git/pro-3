@@ -1,0 +1,131 @@
+{
+  "contact": {
+    "name": "JEROME CHRISTOPHER",
+    "email": "jeromejoeloie@gmail.com",
+    "phone": "6374439414",
+    "location": "Trichy, Tamilnadu",
+    "linkedin": "https://www.linkedin.com/in/jeromejchristopher/",
+    "github": "https://github.com/JeromeChristopherAzure",
+    "website": ""
+  },
+  "headline": "AI & ML Engineer | Deep Learning & Generative AI Specialist",
+  "summary": "Jerome Christopher is an aspiring AI & ML Engineer with a strong foundation in developing intelligent systems. Proficient in deep learning, generative AI, and computer vision, he leverages Python, PyTorch, and TensorFlow to build innovative solutions. His portfolio showcases impactful projects, including real-time copyright detection and AI-powered speech-to-text assistants. Eager to contribute problem-solving skills to create scalable and accessible AI-driven solutions that address real-world challenges.",
+  "skills": [
+    "Machine Learning",
+    "Python",
+    "Deep Learning",
+    "Computer Vision",
+    "Data Analytics",
+    "PyTorch",
+    "TensorFlow & Keras",
+    "Generative AI",
+    "Microsoft Azure",
+    "Power BI"
+  ],
+  "skills_raw": {
+    "technical": [
+      "Machine Learning",
+      "Python",
+      "Deep Learning",
+      "Computer Vision",
+      "Data Analytics",
+      "PyTorch",
+      "TensorFlow & Keras",
+      "Generative AI",
+      "Microsoft Azure",
+      "Power BI"
+    ],
+    "soft": [],
+    "tools": [],
+    "languages_spoken": []
+  },
+  "experience": [],
+  "education": [
+    {
+      "degree": "B.Tech Artificial Intelligence and Machine Learning",
+      "institution": "K. RAMAKRISHNAN COLLEGE OF TECHNOLOGY",
+      "location": null,
+      "start_date": "2022",
+      "end_date": "2026",
+      "gpa": "7.95/10",
+      "details": []
+    },
+    {
+      "degree": "HSC",
+      "institution": "SACRED HEART HIGER SECONDARY SCHOOL",
+      "location": null,
+      "start_date": "2021",
+      "end_date": "2022",
+      "gpa": "83.3%",
+      "details": []
+    },
+    {
+      "degree": "SSLC",
+      "institution": "ST. ARNOLD’S MATRICULATION SCHOOL",
+      "location": null,
+      "start_date": "2019",
+      "end_date": "2020",
+      "gpa": "93.6%",
+      "details": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "AI-BASED COPYRIGHT RISK DETECTION AND VIDEO SANITIZATION SYSTEM",
+      "description": "Developed an AI-driven system to automatically detect copyrighted audio, video, logos, and text within user-uploaded videos. The system precisely identifies risk timestamps and intelligently sanitizes content to mitigate copyright infringement.",
+      "technologies": [
+        "Deep Learning",
+        "Computer Vision",
+        "Generative AI",
+        "Python"
+      ],
+      "link": null,
+      "date": "Jan 2026 - April 2026"
+    },
+    {
+      "title": "AI-POWERED REAL-TIME SPEECH-TO-TEXT SUBTITLE ASSISTANT",
+      "description": "Engineered an AI-based system that converts real-time speech into synchronized subtitles, significantly aiding hearing-impaired users. This solution also supports accurate transcription of pre-recorded audio content.",
+      "technologies": [
+        "Deep Learning",
+        "Machine Learning",
+        "Python"
+      ],
+      "link": null,
+      "date": "June 2025 - Dec 2025"
+    },
+    {
+      "title": "MOTION CONTROLLABLE VIDEO DIFFUSION USING REAL-TIME NOISE WARPING",
+      "description": "Designed and implemented a Generative AI model capable of transforming static images into dynamic, motion-based GIFs. This system leverages real-time noise warping to provide motion controllability and creative visual effects.",
+      "technologies": [
+        "Generative AI",
+        "Deep Learning",
+        "Computer Vision",
+        "Python"
+      ],
+      "link": null,
+      "date": "Jan 2025 - May 2025"
+    },
+    {
+      "title": "HANDWRITTEN DIGIT RECOGNITION USING WEBCAM",
+      "description": "Built a real-time handwritten digit recognition system utilizing Convolutional Neural Networks (CNN) and OpenCV for robust image processing. The system accurately detects and classifies handwritten digits captured directly through a webcam.",
+      "technologies": [
+        "CNN",
+        "OpenCV",
+        "Python",
+        "Machine Learning"
+      ],
+      "link": null,
+      "date": "Aug 2024 - Dec 2024"
+    }
+  ],
+  "certifications": [],
+  "achievements": [
+    "Successfully completed an online Generative AI course, enhancing expertise in cutting-edge AI model development.",
+    "Participated in a workshop on Ethical Hacking and Cyber Security at NIT, gaining foundational knowledge in cybersecurity principles.",
+    "Attended a workshop on Machine Learning Systems at IIT, deepening understanding of scalable ML deployment and architecture."
+  ],
+  "languages_spoken": [],
+  "volunteering": [],
+  "publications": [],
+  "interests": []
+}
